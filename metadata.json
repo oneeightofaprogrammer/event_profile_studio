@@ -1,0 +1,6 @@
+{
+  "name": "Daxsara Event Profile Studio",
+  "description": "Deterministic JSON-to-visual event profile generator with Potential and Operational Requirements radar charts, rich multilingual Event Particulars, and transparent high-resolution PNG exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

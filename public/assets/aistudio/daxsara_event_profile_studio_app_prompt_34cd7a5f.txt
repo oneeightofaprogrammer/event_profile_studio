@@ -1,0 +1,338 @@
+Build a polished, production-quality web application in Google AI Studio
+(Gemini app / web-app generation environment) called Daxsara Event
+Profile Studio.
+
+The application has one focused job: accept a JSON description of an
+event and turn it into a beautifully designed, presentation-ready event
+profile consisting of: 1. A Potential radar chart. 2. An Operational
+Requirements radar chart. 3. A rich, structured Event Particulars /
+Specifications section.
+
+The user pastes JSON into a large input editor, clicks Generate, reviews
+the result, and downloads the output as transparent-background PNG
+files. The app must be genuinely functional, not a static mockup.
+
+1. Core user workflow
+
+Create a clean single-page application with these areas:
+
+-   A compact top header: Daxsara identity, product name “Event Profile
+    Studio”, and a restrained version/status indicator.
+-   A large JSON input panel with syntax highlighting, line numbers if
+    practical, paste support, formatting/pretty-print action, and clear
+    validation errors.
+-   A small set of useful controls: Generate Profile, Clear, Load
+    Example, and optionally Validate JSON.
+-   A preview workspace showing the generated profile.
+-   Download controls:
+    -   Download Potential Chart PNG
+    -   Download Operational Requirements Chart PNG
+    -   Download Event Particulars PNG
+    -   Download Full Profile PNG (if a full-profile export can be
+        rendered cleanly)
+-   A small palette editor or palette preview. The palette is supplied
+    in the JSON and can be overridden in the UI for preview, but the
+    JSON remains the source of truth unless the user explicitly exports
+    the edited configuration.
+
+Do not require an account, backend, database, or network service for the
+core experience. It should work locally in the browser after the app
+loads. Do not send pasted event data to external services. If AI is used
+to interpret content, make that optional and clearly separate from the
+deterministic renderer. The core JSON-to-visualization path must be
+deterministic.
+
+2. Input JSON contract
+
+Design a robust, documented JSON schema. Support this canonical
+structure, while being tolerant of harmless additional fields:
+
+{ “event”: { “title”: “Evening Jazz Session”, “subtitle”: “Live music in
+the central atrium”, “event_type”: “Live performance”, “language”: “en”,
+“direction”: “ltr”, “date”: “2027-01-15”, “duration”: “90 minutes”,
+“venue”: “Example Shopping Mall”, “location”: “Tehran, Iran” },
+“palette”: { “potential”: “#009E9A”, “requirements”: “#9E1734”,
+“particulars”: “#172A46” }, “charts”: { “potential”: { “title”:
+“Potential”, “subtitle”: “What the event can deliver”, “scale_min”: 1,
+“scale_max”: 5, “dimensions”: [ { “id”: “P01”, “name”: “Commercial
+Potential”, “score”: 3, “level”: “Moderate”, “description”: “Meaningful
+commercial opportunities.” } ] }, “requirements”: { “title”:
+“Operational Requirements”, “subtitle”: “What the event requires”,
+“scale_min”: 1, “scale_max”: 5, “dimensions”: [ { “id”: “D01”, “name”:
+“Budget”, “score”: 3, “level”: “Moderate”, “description”: “Total
+production cost.” } ] } }, “particulars”: { “title”: “Event
+Particulars”, “language”: “en”, “direction”: “ltr”, “sections”: [ {
+“heading”: “Overview”, “body”: “A concise description of the event.” },
+{ “heading”: “Audience”, “items”: [ {“label”: “Target audience”,
+“value”: “Young adults and families”}, {“label”: “Expected attendance”,
+“value”: “250–400”} ] }, { “heading”: “Production”, “body”: “Production
+notes and requirements.” } ] }, “metadata”: { “profile_version”: “1.0”,
+“assessment_date”: “2026-12-20”, “notes”: “Optional internal notes.” } }
+
+Important schema rules: - Each radar chart should normally contain nine
+dimensions. Do not hard-code dimension names or assume every future JSON
+will use the same labels; render the dimensions supplied in the JSON. -
+Each dimension has a numeric score. Accept integer or decimal scores
+only if within the supplied scale. The standard Daxsara scale is 1–5. -
+Preserve the order of dimensions in the JSON. - Support optional
+dimension IDs, level labels, and descriptions. - Missing chart
+title/subtitle should use sensible defaults. - If the chart has no
+dimensions, show a clear validation error rather than rendering a
+misleading empty chart. - Validate color values. Accept HEX colors,
+preferably #RRGGBB; optionally support #RRGGBBAA. - Require exactly
+three semantic palette colors: potential, requirements, particulars. If
+one is missing, show a useful error and offer a neutral fallback only
+for preview. Never silently replace a valid user color. - Event
+particulars must support structured rich content, not only plain
+strings. Support headings, paragraphs, bullet lists, numbered lists,
+key-value facts, callouts, dividers, and optional small tables. If a
+simpler JSON format is supplied, render it gracefully. - Support both
+language and direction. Direction may be ltr or rtl. Infer direction
+only when it is omitted; never override an explicit direction. - Include
+a complete example JSON in the app’s “Load Example” action.
+
+3. Radar chart design and rendering
+
+Create two separate radar charts. They must be visually consistent,
+legible, and elegant.
+
+Chart A: Potential - Uses only palette.potential. - Represents what the
+event can deliver. - Render all dimensions and scores exactly as
+supplied. - Show a clear 1–5 scale, readable axis labels, subtle
+concentric grid rings, radial axes, and a filled polygon with restrained
+transparency. - Use small, precise score markers at each vertex. - The
+chart must remain legible with long labels and nine axes. - The score
+value should be visible without clutter. - Use the supplied dimension
+names; support wrapping or carefully positioned labels.
+
+Chart B: Operational Requirements - Uses only palette.requirements. -
+Represents what the event requires. - Same geometry, scale, typography,
+and visual grammar as Potential. - Do not use a positive/negative or
+good/bad color treatment. A high requirements score is not inherently
+good or bad. - Do not combine the two charts into one radar chart. - Do
+not calculate or display a total score, average, rank, or “overall event
+score”.
+
+Implementation: - Prefer SVG for radar geometry and text layout because
+it gives crisp output at any resolution and exports well. - Use a
+deterministic chart renderer. Do not rely on screenshots of the live DOM
+if that produces clipped or blurry output. - Keep labels outside the
+plotting area with adequate margin. - Handle labels in RTL languages
+without reversing chart geometry. The radar axes retain the JSON order
+and their geometric placement; only text direction and alignment
+change. - Use the same angle convention for both charts so they can be
+compared visually. - Avoid 3D effects, gradients that reduce contrast,
+shadows around the chart, decorative icons, and unnecessary ornament.
+
+4. Event Particulars: rich, structured document
+
+The particulars should look like a compact, beautifully typeset
+editorial document—not a raw JSON dump, not a generic admin dashboard,
+and not a plain text box.
+
+Visual treatment: - Use palette.particulars as the primary accent for
+this section. - Strong hierarchy: event title, subtitle, section
+headings, labels, values, paragraphs, lists, and optional callouts. -
+Use generous but disciplined spacing. - Use subtle dividers and
+restrained tinted surfaces derived from the particulars color. - Use a
+grid for key-value specifications where appropriate. - Use tables only
+when they genuinely improve comparison. - Preserve all supplied content
+and its order. - Long content should flow naturally and remain
+readable. - Avoid excessive cards. Use cards only for distinct groups of
+information. - Do not invent missing specifications or fill gaps with
+fabricated content.
+
+Support these content block types: - heading - paragraph - bullet_list -
+numbered_list - key_value - callout - divider - table
+
+Provide a sensible mapping from the canonical sections structure to
+these blocks. The renderer should also accept a compact form such as
+heading + body + items.
+
+5. First-class multilingual and bidirectional layout
+
+This is a critical product requirement, not a later enhancement.
+
+The app must work natively in: - English and other left-to-right
+languages. - Persian/Farsi and other right-to-left languages. -
+Mixed-direction content, such as Persian text containing English brand
+names, numbers, dates, currency, acronyms, or URLs.
+
+Do not implement RTL by merely applying text-align: right. Use correct
+bidirectional text handling and language-aware layout.
+
+Requirements: - Set lang and dir correctly at the document and component
+level. - Use CSS logical properties (margin-inline-start,
+padding-inline-end, inset-inline-start, etc.) rather than hard-coded
+left/right properties wherever possible. - Use Unicode bidi isolation
+(unicode-bidi: isolate or equivalent) for inline values that may have a
+different direction from their surrounding text. - Do not reverse
+strings manually. - Do not reverse arrays or chart dimensions when
+switching to RTL. - For RTL particulars, mirror the document’s reading
+flow: headings, paragraphs, key-value layout, list markers, table
+alignment, and callout accents should feel native. - For charts,
+preserve the chart’s geometric consistency and axis order; place RTL
+labels using correct text anchoring and bidi behavior. - Mixed text must
+remain readable: numbers, Latin abbreviations, URLs, dates, percentages,
+and currency should not jump to the wrong side of surrounding Persian
+text. - Ensure Persian punctuation and parentheses render correctly. -
+Use a high-quality Persian-capable font. Prefer Vazirmatn for
+Persian/Arabic-script text and Inter for Latin text, with robust system
+fallbacks. If fonts cannot be fetched, use local/system fallbacks and do
+not break rendering. - Avoid faux bold if the selected font does not
+support it. - Test Persian with a realistic mixed-script sample, not
+only a short word. - The app’s interface language may remain English
+initially, but generated content must respect the JSON language and
+direction.
+
+Provide a built-in RTL test example containing Persian text, English
+terms, dates, numerals, parentheses, and a URL. Make sure the result
+looks polished.
+
+6. Three-color palette system
+
+The JSON contains three independent colors: - potential: fill, outline,
+score markers, and restrained accents for the Potential chart. -
+requirements: fill, outline, score markers, and restrained accents for
+the Operational Requirements chart. - particulars: section headings,
+rules, key labels, callout accents, and other restrained accents in
+Event Particulars.
+
+The three colors should feel coherent but do not assume they must be
+analogous or automatically harmonized. The user chooses them.
+
+Rules: - Preserve exact supplied colors. - Derive lighter tints
+programmatically for subtle backgrounds, but do not change the base
+color. - Ensure sufficient contrast for text and chart labels. If a
+supplied color is too light for text, use a dark neutral for text and
+keep the supplied color for accents. - Do not use the three colors
+interchangeably. - Do not add a fourth prominent accent color. Neutral
+ink, white, and gray are allowed. - Show a compact palette swatch with
+the three color names and HEX values.
+
+7. Export requirements: transparent PNG
+
+The user specifically needs each visual as a PNG with no background.
+
+Provide independent exports: 1. Potential radar chart PNG. 2.
+Operational Requirements radar chart PNG. 3. Event Particulars PNG.
+
+All exports must have a genuinely transparent background (alpha
+channel), not a white rectangle pretending to be transparent.
+
+Export rules: - Render each export from its own isolated SVG or export
+surface with transparent background. - Do not export the app interface,
+toolbar, editor, page background, or preview workspace. - Use
+high-resolution output (at least 2x; ideally 3x or configurable). -
+Preserve sharp text and lines. - Ensure no clipping at the edges,
+including long axis labels and RTL text. - Keep sufficient transparent
+padding around the content. - For particulars, support multi-page/long
+content. If one PNG would be too tall or unreadable, export numbered PNG
+pages (e.g. event-particulars-01.png, event-particulars-02.png) and
+optionally offer a combined PDF only if feasible. Do not shrink all
+content until it becomes illegible. - Use meaningful filenames based on
+event title and section. - Verify that exported PNGs retain transparency
+by checking alpha, where technically possible. - Provide a preview of
+the exported canvas dimensions before download. - If browser-native
+SVG-to-PNG export is used, ensure embedded fonts are available at export
+time and wait for fonts to load before rendering.
+
+8. Preview and editing behaviour
+
+-   Preview should update only after a successful Generate action,
+    unless live preview is clearly implemented without slowing large
+    JSON input.
+-   If JSON is invalid, keep the last successful preview visible and
+    show the new validation error separately.
+-   Do not destroy a previous good preview when a new input fails.
+-   Provide a reset-to-JSON-palette action if the user overrides colors
+    in the UI.
+-   Provide clear empty, loading, success, and error states.
+-   Make the preview responsive, but exports should use stable
+    print-like dimensions independent of the screen width.
+-   Allow the user to switch preview between LTR and RTL test modes if
+    helpful, without altering the underlying JSON.
+-   The output itself should remain visually consistent regardless of
+    the device used to generate it.
+
+9. Accessibility and quality
+
+-   Keyboard-accessible editor and controls.
+-   Visible focus states.
+-   Adequate contrast.
+-   Meaningful labels for all controls.
+-   Do not rely on color alone to distinguish Potential and
+    Requirements; retain clear titles and labels.
+-   Support zoom and small screens without hiding essential controls.
+-   Provide useful validation messages that point to the exact JSON
+    path, such as charts.potential.dimensions[2].score.
+
+10. Suggested internal component structure
+
+Build the app with reusable components: - JsonInputPanel -
+JsonValidator - EventProfileParser - PaletteEditor - RadarChart -
+RadarAxisLabel - ParticularsRenderer - RichContentBlock -
+ExportManager - TestExampleLibrary - ValidationSummary
+
+Separate data parsing, validation, layout, rendering, and exporting.
+Avoid one monolithic component.
+
+11. Acceptance tests
+
+Before considering the app complete, test at least:
+
+1.  Valid English JSON with nine dimensions per chart.
+2.  Valid Persian RTL JSON with mixed English terms and numbers.
+3.  A mix of Persian and English in the same paragraph and key-value
+    rows.
+4.  Long dimension labels.
+5.  Missing optional fields.
+6.  Missing required chart dimensions.
+7.  Invalid score outside 1–5.
+8.  Invalid color string.
+9.  One missing palette color.
+10. Very long particulars requiring multiple PNG pages.
+11. Event title containing Persian and Latin characters.
+12. Numeric values, percentages, dates, and currency in RTL content.
+13. A failed generation after a successful generation; prior preview
+    must remain intact.
+14. Transparent PNG export with no background pixels.
+15. A small screen preview and a high-resolution export.
+16. A JSON object with harmless extra fields.
+17. A chart with a different scale range if the schema allows it.
+18. A JSON file with no particulars sections.
+19. Special characters, ampersands, quotes, and parentheses.
+20. A missing font or failed font load.
+
+12. Visual direction
+
+The product should feel like a serious design instrument from a
+thoughtful experience-design company: precise, calm, editorial, and
+quietly distinctive.
+
+Use a restrained design language: - Deep navy for the app’s neutral
+structure. - White or very light neutral surfaces. - Fine borders,
+carefully spaced typography, and minimal chrome. - Burgundy and teal may
+appear in the interface only as subtle identity accents; the event’s
+actual chart and particulars colors come from its JSON palette. - No
+generic SaaS gradients, giant rounded cards, neon colors, glassmorphism,
+or dashboard clutter. - The generated event profile is the hero. The
+input editor is a tool, not the visual focus.
+
+Prioritize correctness, export fidelity, and multilingual typography
+over decorative effects.
+
+13. Deliverable
+
+Generate the complete working application, not just a design mockup.
+Include: - The functional JSON editor and validation. - The
+deterministic profile renderer. - Both radar charts. - Rich particulars
+rendering. - The three-color palette system. - Transparent
+high-resolution PNG exports. - English and Persian/RTL support. -
+Built-in example JSONs and acceptance-test examples. - Clear comments
+and maintainable component separation.
+
+If a requested capability is not supported by the environment, implement
+the closest robust local alternative and explain the limitation in the
+app’s help/about panel. Do not claim a feature works unless it has
+actually been implemented.

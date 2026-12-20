@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-daxsara-navy: #172A46;
+  --color-daxsara-burgundy: #9E1734;
+  --color-daxsara-teal: #009E9A;
+  --color-daxsara-bg: #F7F8FA;
+  --color-daxsara-surface: #F2F5F8;
+  --color-daxsara-border: #D9E0E7;
+  --color-daxsara-ink: #202833;
+  --color-daxsara-muted: #657181;
+
+  --font-latin: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-persian: "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F7F8FA;
+    color: #202833;
+    font-family: "Inter", "Vazirmatn", "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F7F8FA;
+    color: #202833;
+  }
+
+  :focus-visible {
+    outline: 2px solid #009E9A;
+    outline-offset: 2px;
+  }
+}
+
+.font-artifact-ltr {
+  font-family: "Inter", "Vazirmatn", "Helvetica Neue", Arial, "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+.font-artifact-rtl {
+  font-family: "Vazirmatn", "Inter", "Noto Sans Arabic", Tahoma, "Helvetica Neue", Arial, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle checkerboard only for previewing transparency behind isolated export previews */
+.transparency-grid {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #F0F3F6 25%, transparent 25%),
+    linear-gradient(-45deg, #F0F3F6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #F0F3F6 75%),
+    linear-gradient(-45deg, transparent 75%, #F0F3F6 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Clean custom scrollbars for code editor and preview panes */
+.studio-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #C7D0DA;
+  border-radius: 4px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9AA7B6;
+}
+
+/* JSON Editor synchronized overlay alignment */
+.json-editor-layer {
+  font-family: "JetBrains Mono", "Vazirmatn", "Noto Sans Arabic", Tahoma, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+  word-wrap: normal;
+  overflow-wrap: normal;
+  letter-spacing: 0;
+}
+
+/* JSON syntax token colors — restrained editorial palette anchored on Daxsara colors */
+.tok-key { color: #172A46; font-weight: 500; }
+.tok-string { color: #0E6B68; }
+.tok-number { color: #9E1734; }
+.tok-boolean { color: #5B3E8C; font-weight: 500; }
+.tok-null { color: #657181; font-style: italic; }
+.tok-punct { color: #7C8897; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

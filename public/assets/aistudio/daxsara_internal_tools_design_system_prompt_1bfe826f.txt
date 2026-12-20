@@ -1,0 +1,245 @@
+Create and follow a reusable visual design system for Daxsara internal
+tools and generated business-facing artifacts.
+
+This document defines the visual language, not the business logic of any
+particular tool. Apply it to future internal applications, reports,
+visualizations, and downloadable artifacts so that they feel like parts
+of one coherent Daxsara system.
+
+1. Design intent
+
+Daxsara’s visual identity should communicate: - Clarity without
+sterility. - Intelligence without academic heaviness. - Precision
+without bureaucratic stiffness. - Distinction without decoration for
+decoration’s sake. - Confidence without loudness.
+
+The result should feel like a carefully designed instrument: quiet,
+editorial, structured, and dependable. It should not look like a generic
+SaaS template, a startup pitch deck, or an over-designed dashboard.
+
+The information is the hero. Visual design exists to make complex
+information easier to understand, compare, and use.
+
+2. Core palette
+
+Use these as the default Daxsara identity colors:
+
+-   Deep Navy: #172A46 — primary structural color, titles, core text,
+    strong lines.
+-   Burgundy: #9E1734 — selective emphasis, secondary identity accent,
+    important distinctions.
+-   Teal: #009E9A — selective emphasis, active states,
+    positive/interactive accent.
+
+Neutral system: - Main background: #FFFFFF or a very light cool neutral
+such as #F7F8FA. - Primary text: a very dark blue-gray such as
+#202833. - Secondary text: muted blue-gray such as #657181. - Borders
+and dividers: light cool gray such as #D9E0E7. - Subtle surface:
+#F2F5F8.
+
+Color rules: - Navy is the default anchor. - Burgundy and teal are
+accents, not large decorative fields. - Do not use all three identity
+colors at full intensity in the same small area. - Use color to encode
+meaning consistently, not as decoration. - Maintain strong text
+contrast. - Never rely on color alone to communicate status or
+category. - When a user supplies a specific palette for an artifact,
+that artifact palette takes precedence over the default accents. Daxsara
+identity should remain present through typography, spacing, structure,
+and restrained neutral styling—not by overriding the user’s colors.
+
+3. Typography
+
+Typography should be modern, highly legible, and editorial.
+
+Preferred Latin stack: - Inter - Helvetica Neue - Arial - sans-serif
+
+Preferred Persian / Arabic-script stack: - Vazirmatn - Noto Sans
+Arabic - Tahoma - sans-serif
+
+Use clear typographic hierarchy: - Display / artifact title: confident,
+not oversized. - Section title: distinct and easy to scan. - Subheading:
+restrained emphasis. - Body: comfortable line length and line height. -
+Labels and metadata: smaller, muted, but still legible. - Numeric
+values: use tabular numerals where possible.
+
+Avoid: - More than two font families in one artifact unless language
+support requires it. - Thin weights for important text. - Excessively
+condensed type. - Oversized all-caps labels. - Decorative display
+fonts. - Faux bold when a font’s actual weight is unavailable.
+
+For Persian: - Use a font with proper Persian glyph shaping and
+connected forms. - Do not use a Latin font fallback that breaks
+Arabic-script joining. - Check Persian glyphs, punctuation, numerals,
+parentheses, and mixed-script runs. - Do not reverse text manually.
+
+4. Layout and spacing
+
+Use a disciplined spacing system based on multiples of 4 or 8 pixels.
+
+Recommended rhythm: - 4 px: tight inline spacing. - 8 px: compact
+grouping. - 12–16 px: standard component spacing. - 24 px: section
+separation. - 32 px: major grouping. - 40–56 px: page-level breathing
+room.
+
+Use: - Clear alignment lines. - Generous margins around the main
+content. - Consistent spacing between headings and the content they
+introduce. - Grid layouts only where they clarify relationships. - A
+restrained number of containers. - Whitespace as a structural tool.
+
+Avoid: - Crowded layouts. - Excessively large empty gaps. - Nesting
+cards inside cards. - Repeating rounded rectangles around every piece of
+information. - Arbitrary alignment changes between sections.
+
+5. Shape, borders, and surfaces
+
+Use simple geometry: - Mostly square or subtly rounded corners. - Small
+corner radii for controls and modest panels. - Thin borders rather than
+heavy shadows. - Shadows only when they clarify layering or
+interaction. - Flat, calm surfaces.
+
+Do not use: - Glassmorphism. - Neon glows. - Strong gradient fills. -
+Large pill-shaped containers everywhere. - Decorative blobs or abstract
+gradient backgrounds. - 3D effects. - Heavy drop shadows.
+
+6. Data visualization
+
+Charts and diagrams should prioritize truthfulness and legibility.
+
+Rules: - Titles and labels must clearly state what is being shown. - Use
+consistent scales when comparing related charts. - Do not imply a
+ranking or aggregate score unless one has been explicitly defined. -
+Keep axes, gridlines, markers, and annotations restrained. - Avoid
+chartjunk, unnecessary icons, and 3D. - Use direct labels where
+practical. - Use color consistently and explain its meaning. - Ensure
+visualizations remain understandable in grayscale or for color-vision
+deficiencies where possible. - Preserve the underlying data order unless
+the user explicitly requests sorting. - Never alter or omit data to make
+a chart look more attractive.
+
+For radar charts: - Keep geometry consistent across comparable charts. -
+Use subtle grid rings and radial axes. - Use a restrained translucent
+fill. - Use precise markers. - Keep labels outside the plot with enough
+breathing room. - Avoid excessive label collisions. - Do not use chart
+area as a proxy for overall quality.
+
+7. Document and artifact design
+
+Generated documents should feel editorial and publication-ready.
+
+Use a clear hierarchy: 1. Artifact title and short context. 2. Main
+content. 3. Supporting details. 4. Metadata, notes, or methodology where
+needed.
+
+Use section headings that describe content, not generic labels such as
+“Information” or “Details” when a more meaningful title is possible.
+
+For specifications: - Use key-value layouts for concise facts. - Use
+tables for genuinely comparative or tabular data. - Use bullet lists for
+independent items. - Use numbered lists for sequences. - Use callouts
+sparingly for important notes. - Use dividers to separate meaningful
+sections, not every paragraph.
+
+Do not make every section a card. Let typography and spacing create
+hierarchy.
+
+8. Multilingual and bidirectional design
+
+All Daxsara tools should be designed with multilingual support in mind
+from the beginning.
+
+Support both LTR and RTL as first-class layout modes.
+
+Requirements: - Set language and text direction semantically. - Use CSS
+logical properties instead of assuming left and right. - Use proper
+bidirectional text isolation for mixed-direction content. - Never
+reverse strings or arrays to simulate RTL. - Preserve semantic and data
+order. - Mirror reading flow and alignment where appropriate, but do not
+mirror charts, diagrams, or physical processes unless their semantics
+require it. - Ensure Latin words, numbers, currency, dates, URLs, and
+acronyms remain correctly ordered inside Persian or Arabic text. - Use
+language-appropriate fonts with correct shaping. - Test realistic
+mixed-script paragraphs, not just isolated labels.
+
+RTL is not simply right alignment. It is a complete reading and layout
+mode.
+
+9. Interaction design
+
+Internal tools should be efficient and calm.
+
+Use: - Clear primary action. - Secondary actions with lower visual
+weight. - Immediate, specific validation messages. - Visible loading and
+completion states. - Useful empty states. - Undo or reset where
+destructive actions exist. - Keyboard accessibility. - Consistent
+interaction patterns across tools.
+
+Avoid: - Multiple competing primary buttons. - Hidden essential
+controls. - Ambiguous icon-only actions. - Excessive confirmations for
+reversible actions. - Animations that delay work or obscure state.
+
+10. Export and output quality
+
+Downloads should be designed outputs, not screenshots of the application
+interface.
+
+For PNG: - Render at high resolution. - Preserve crisp typography and
+vector geometry. - Include only the artifact itself. - Support true
+transparent backgrounds when requested. - Keep sufficient padding. -
+Avoid clipping. - Preserve font rendering and language shaping.
+
+For PDF: - Use publication-like page composition. - Maintain consistent
+headers, footers, and page numbers where useful. - Avoid splitting
+headings from their content. - Keep tables readable and repeat headers
+across pages. - Do not shrink text excessively to force content onto one
+page.
+
+11. Component consistency
+
+Across tools, reuse visual patterns for: - Header and product
+identity. - Primary and secondary buttons. - Input panels. - Validation
+and status messages. - Section headings. - Tables. - Metadata. -
+Callouts. - Export controls. - Empty and loading states.
+
+Components should share the same typography, spacing, border, and color
+logic. A component should not look different merely because it appears
+in another internal tool.
+
+12. What Daxsara should not look like
+
+Avoid the following visual clichés: - Generic AI product aesthetic. -
+Purple-blue gradients and glowing borders. - Overly playful
+illustrations. - Corporate stock-photo layouts. - Dense enterprise admin
+dashboards. - Excessive rounded cards and pills. - Decorative icons
+beside every heading. - Giant metrics with no context. - Random accent
+colors. - Unnecessary motion.
+
+13. Design quality checklist
+
+Before delivering any Daxsara tool or artifact, verify:
+
+-   Is the hierarchy obvious within a few seconds?
+-   Can the user identify the main action immediately?
+-   Is the content more prominent than the interface chrome?
+-   Are spacing and alignment consistent?
+-   Are colors restrained and meaningful?
+-   Is every label readable at its intended output size?
+-   Does the design work with long content?
+-   Does the design work in both LTR and RTL?
+-   Are mixed Persian/English text runs correct?
+-   Are charts truthful and comparable?
+-   Do exports look as good as the preview?
+-   Is there any decorative element that can be removed without losing
+    meaning?
+
+If so, remove it.
+
+14. The governing principle
+
+Daxsara’s design language is not a fixed visual template. It is a
+consistent way of making information legible, structured, and
+consequential.
+
+Every new tool may have its own purpose and its own content palette. The
+underlying design discipline should remain recognizable: precise
+hierarchy, restrained color, excellent typography, generous spacing,
+honest visualization, and native multilingual support.
